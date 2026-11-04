@@ -34,6 +34,7 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 - [ ] **P0.1** [DEFERRED: needs credentials] [YOU] Create a PayPal developer account, one sandbox **business** account, one sandbox **buyer** account and a REST app (pick a country with full REST support). Put the sandbox client ID and secret in `.env` (never paste them into chat or commit them).
 - [x] **P0.2** [YOU+AGENT] Stack decision: the agent proposes options with trade-offs for each row of `docs/DECISIONS.md`; you choose; the agent records the choices.
 - [x] **P0.3** [AGENT] Scaffold the repository to match `docs/02-architecture.md`: folders, lint/format, env loading from `.env`, run instructions in `README.md`. Commit.
+- [ ] **P0.3b** [AGENT] Configure ESLint non-interactively so npm run lint runs with no prompts and passes.
 - [ ] **P0.4** [DEFERRED: needs credentials] [AGENT] Read the current PayPal docs on developer.paypal.com. Write small runnable scripts in `scripts/paypal-sandbox/` for: access token; create order (print the buyer approval link); capture; full refund; partial refund; repeat a refund with the same request ID; add tracking. Record the doc URL used for each endpoint in `docs/PayPal-Findings.md`.
 - [ ] **P0.5** [DEFERRED: needs credentials] [YOU] Approve the created order as the sandbox buyer, then let the agent run the capture, refund and tracking scripts. Check the results make sense.
 - [ ] **P0.6** [DEFERRED: needs credentials] [YOU] Open an item-not-received dispute from the sandbox buyer account in Resolution Center.
@@ -56,9 +57,9 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** docs/07-phases.md (Phase 1), `docs/06-app-map.md`
 
-- [ ] **P1.1** [AGENT] Colour palette, typography scale, spacing, buttons, inputs, cards, badges (status colours), tables, modals, toasts, empty states, skeleton loaders.
-- [ ] **P1.2** [AGENT] Four layout shells: **public**, **auth**, **merchant app** (sidebar + top bar), **customer portal** (minimal, mobile-first).
-- [ ] **P1.3** [AGENT] Responsive behaviour and basic accessibility (labels, focus states, contrast, keyboard navigation).
+- [~] **P1.1** [AGENT] Colour palette, typography scale, spacing, buttons, inputs, cards, badges (status colours), tables, modals, toasts, empty states, skeleton loaders. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.2** [AGENT] Four layout shells: **public**, **auth**, **merchant app** (sidebar + top bar), **customer portal** (minimal, mobile-first). *(UI built with mock data, not yet verified by me)*
+- [~] **P1.3** [AGENT] Responsive behaviour and basic accessibility (labels, focus states, contrast, keyboard navigation). *(UI built with mock data, not yet verified by me)*
 
 ---
 ## Step 3: Phase 2 — Authentication and accounts
@@ -66,8 +67,8 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/06-app-map.md`, `docs/04-security.md`, `docs/05-data-model.md`
 
-- [ ] **P2.1** [AGENT] **/signup:** name, email, password, business name; creates a user, a merchant and an owner membership.
-- [ ] **P2.2** [AGENT] **/login**, **/logout**, **/verify-email**, **/forgot-password**, **/reset-password**, **/accept-invite**.
+- [~] **P2.1** [AGENT] **/signup:** name, email, password, business name; creates a user, a merchant and an owner membership. *(Note: UI built with mock state; backend auth, database persistence, and session not implemented)*
+- [~] **P2.2** [AGENT] **/login**, **/logout**, **/verify-email**, **/forgot-password**, **/reset-password**, **/accept-invite**. *(Note: UI login/forgot-password pages built; backend session, token verification, and logout routes not implemented)*
 - [ ] **P2.3** [AGENT] Use a vetted auth library or managed service. Hash passwords with a standard algorithm; never store plain text.
 - [ ] **P2.4** [AGENT] Email verification and password reset with expiring single-use tokens.
 - [ ] **P2.5** [AGENT] Secure session cookies (http-only, secure, same-site), CSRF protection on state-changing requests, and rate limiting on login and signup.
@@ -105,8 +106,8 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/06-app-map.md`, `docs/04-security.md`
 
-- [ ] **P5.1** [AGENT] **/c/\[merchant\]/report:** order number + email check; problem type quick-select; free-text description; photo upload; desired outcome (refund, replacement, other).
-- [ ] **P5.2** [AGENT] **/case/\[token\]:** magic-link status page with a timeline, messages from the merchant, and a place to upload more evidence or answer questions.
+- [~] **P5.1** [AGENT] **/c/\[merchant\]/report:** order number + email check; problem type quick-select; free-text description; photo upload; desired outcome (refund, replacement, other). *(Note: UI form built with mock state; backend order verification, photo upload storage, and DB case creation not implemented)*
+- [~] **P5.2** [AGENT] **/case/\[token\]:** magic-link status page with a timeline, messages from the merchant, and a place to upload more evidence or answer questions. *(Note: UI timeline built with mock data; magic token resolution, DB queries, and file upload not implemented)*
 - [ ] **P5.3** [AGENT] Verify that the order number and email match before creating the case; otherwise show a neutral error.
 - [ ] **P5.4** [AGENT] Generate a random magic token; store only its hash.
 - [ ] **P5.5** [AGENT] Validate uploads (type, size), strip image metadata and store outside the web root.
@@ -145,11 +146,11 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/06-app-map.md`
 
-- [ ] **P7.1** [AGENT] Sidebar (Home, Cases, Approvals, Disputes, Policies, Analytics, Audit, Integrations, Team, Settings), top bar with merchant name, mode badge, kill-switch indicator and user menu. Hide or disable items by role.
-- [ ] **P7.2** [AGENT] **Home ( /app ):** KPIs (open cases, awaiting approval, auto-resolved, refunds today, disputes due soon with countdown, estimated hours saved), approval queue preview and recent activity.
-- [ ] **P7.3** [AGENT] **Cases ( /app/cases ):** table with filters (status, type, source, amount), search and sort by urgency or deadline.
-- [ ] **P7.4** [AGENT] **Case detail ( /app/cases/\[id\] ):** header (status, order, amount); customer message and photos; evidence cards with sources; recommended action; rule trace; score breakdown; cost comparison; message-draft editor; Approve / Edit / Reject buttons; timeline and audit entries.
-- [ ] **P7.5** [AGENT] **Approvals ( /app/approvals ):** queue sorted by deadline and risk.
+- [~] **P7.1** [AGENT] Sidebar (Home, Cases, Approvals, Disputes, Policies, Analytics, Audit, Integrations, Team, Settings), top bar with merchant name, mode badge, kill-switch indicator and user menu. Hide or disable items by role. *(Note: UI shell built with mock state; server-side role hiding not implemented)*
+- [~] **P7.2** [AGENT] **Home ( /app ):** KPIs (open cases, awaiting approval, auto-resolved, refunds today, disputes due soon with countdown, estimated hours saved), approval queue preview and recent activity. *(Note: UI built with mock data; real DB/API queries not implemented)*
+- [~] **P7.3** [AGENT] **Cases ( /app/cases ):** table with filters (status, type, source, amount), search and sort by urgency or deadline. *(Note: UI built with mock data; real DB/API queries not implemented)*
+- [~] **P7.4** [AGENT] **Case detail ( /app/cases/\[id\] ):** header (status, order, amount); customer message and photos; evidence cards with sources; recommended action; rule trace; score breakdown; cost comparison; message-draft editor; Approve / Edit / Reject buttons; timeline and audit entries. *(Note: UI built with mock data; real DB/API and action dispatch not implemented)*
+- [~] **P7.5** [AGENT] **Approvals ( /app/approvals ):** queue sorted by deadline and risk. *(Note: UI built with mock data; real DB/API queries not implemented)*
 - [ ] **P7.9** [AGENT] Build screens against the real API and seeded data, not hard-coded mock data, so they keep working as backend phases land.
 - [ ] **P7.10** [AGENT] Add loading, empty and error states to every screen.
 
@@ -221,8 +222,8 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/06-app-map.md`
 
-- [ ] **P7.7** [AGENT] **Audit ( /app/audit ):** searchable log with export.
-- [ ] **P7.8** [AGENT] **Team ( /app/team )** and **Settings ( /app/settings ):** invites, roles, caps, mode and kill switch.
+- [~] **P7.7** [AGENT] **Audit ( /app/audit ):** searchable log with export. *(Note: UI built with mock data; real DB audit log and CSV export not implemented)*
+- [~] **P7.8** [AGENT] **Team ( /app/team )** and **Settings ( /app/settings ):** invites, roles, caps, mode and kill switch. *(Note: UI built with mock state; backend persistence and real role invitations not implemented)*
 
 ---
 ## Step 12: Phase 12 — Security, evaluation and hardening
@@ -284,14 +285,14 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/06-app-map.md`, docs/07-phases.md (Phase 1)
 
-- [ ] **P1.4** [AGENT] **Hero:** one-line promise (resolve complaints before they become PayPal disputes) with two buttons: “Try the demo” and “Get started”.
-- [ ] **P1.5** [AGENT] **Problem strip:** evidence scattered across PayPal, carrier, inbox and policy.
-- [ ] **P1.6** [AGENT] **How it works:** understand → decide within your rules → act with approval.
-- [ ] **P1.7** [AGENT] **Three scenario cards:** lost package auto-refund, damaged item needing approval, dispute evidence submission, each with a short animated or static case timeline.
-- [ ] **P1.8** [AGENT] **Trust section:** rules decide, humans approve high-risk cases, full audit trail, sandbox-first.
-- [ ] **P1.9** [AGENT] **Who it is for:** small PayPal merchants. **FAQ.** **Footer** with legal links.
-- [ ] **P1.10** [AGENT] /how-it-works, /security (explain the guardrails in section 8 in plain language), /demo (entry to the pre-seeded merchant), /privacy and /terms placeholders, 404 and error pages.
-- [ ] **P1.11** [AGENT] Do not invent pricing or customer logos. If you need a pricing area, label it “Free during beta” or leave it out.
+- [~] **P1.4** [AGENT] **Hero:** one-line promise (resolve complaints before they become PayPal disputes) with two buttons: “Try the demo” and “Get started”. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.5** [AGENT] **Problem strip:** evidence scattered across PayPal, carrier, inbox and policy. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.6** [AGENT] **How it works:** understand → decide within your rules → act with approval. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.7** [AGENT] **Three scenario cards:** lost package auto-refund, damaged item needing approval, dispute evidence submission, each with a short animated or static case timeline. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.8** [AGENT] **Trust section:** rules decide, humans approve high-risk cases, full audit trail, sandbox-first. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.9** [AGENT] **Who it is for:** small PayPal merchants. **FAQ.** **Footer** with legal links. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.10** [AGENT] /how-it-works, /security (explain the guardrails in section 8 in plain language), /demo (entry to the pre-seeded merchant), /privacy and /terms placeholders, 404 and error pages. *(UI built with mock data, not yet verified by me)*
+- [~] **P1.11** [AGENT] Do not invent pricing or customer logos. If you need a pricing area, label it “Free during beta” or leave it out. *(UI built with mock data, not yet verified by me)*
 
 **Acceptance (all must be shown to pass):**
 - [ ] The landing page and supporting pages render well on phone and desktop.
@@ -303,7 +304,7 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 **Read first:** `docs/09-eval-and-demo.md`
 
-- [ ] **P13.1** [AGENT] **Simulator ( /admin/simulator ):** seed scenarios, change carrier status, replay a webhook, reset to a clean state with one click. **/demo** logs into the seeded merchant.
+- [~] **P13.1** [AGENT] **Simulator ( /admin/simulator ):** seed scenarios, change carrier status, replay a webhook, reset to a clean state with one click. **/demo** logs into the seeded merchant. *(Note: UI screen built with client mock triggers; backend scenario seeder, webhook replayer, and DB reset not implemented)*
 - [ ] **P13.2** [YOU+AGENT] Deploy to a host with HTTPS so PayPal webhooks reach you; set environment secrets; confirm sandbox mode is visibly labelled in the UI.
 - [ ] **P13.3** [YOU] Record a **fallback video** of a full successful run in case Wi-Fi or the sandbox misbehaves.
 - [ ] **P13.4** [YOU+AGENT] Write the demo script (section 15), prepare slides and a one-page architecture diagram, and rehearse at least three times with a timer.
