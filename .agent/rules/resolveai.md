@@ -20,4 +20,5 @@
 - Sandbox only. No real-money calls.
 - In MOCK MODE all PayPal results are simulated. The UI must show a 'Simulated PayPal' badge. Never present mock refund IDs or dispute IDs as real.
 - For anything touching more than 3 files, show a plan first and wait for approval.
+- All LLM calls go through a single LlmClient interface in src/modules, with a mock implementation for tests, so the provider can be swapped without touching the rest of the code.
 - Write tests for each module and run them before reporting done.

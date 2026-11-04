@@ -8,7 +8,7 @@
 | 5 | Job queue | DB-backed job queue table with polling worker | Zero extra dependencies (no Redis), atomic with case state | decided |
 | 6 | File storage | Local disk storage (`uploads/`) via adapter | Zero credentials needed, swappable to S3/R2 | decided |
 | 7 | Email | Console logger / dev preview (swappable to Resend) | Instant feedback in dev/mock mode without delivery latency | decided |
-| 8 | LLM used inside the app for classification, vision and drafting | Claude 3.5 Sonnet / GPT-4o (finalize API key at P6.0) | Best-in-class structured output and vision | decided |
+| 8 | LLM used inside the app for classification, vision and drafting | Gemini 3.8 Flash (model ID: gemini-3.8-flash; API key created by user at P6.0 in .env as LLM_API_KEY) | Fast inference, structured output, and multimodal vision | decided |
 | 9 | Hosting | Vercel + Cloudflare Tunnel / ngrok | Fast HTTPS deployment and public webhook tunnel | decided |
 | 10 | PayPal mode | mock until credentials exist | No PayPal credentials yet | decided |
 
