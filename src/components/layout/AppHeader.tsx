@@ -37,7 +37,7 @@ export function AppHeader() {
           <span>Policy Mode:</span>
           <select
             value={mode}
-            onChange={(e) => setMode(e.target.value as any)}
+            onChange={(e) => setMode(e.target.value as "auto" | "approval" | "shadow")}
             style={{
               background: "transparent",
               border: "none",

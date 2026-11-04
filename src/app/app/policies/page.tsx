@@ -6,7 +6,7 @@ export default function PolicyBuilderPage() {
   const [naturalLanguageRule, setNaturalLanguageRule] = useState(
     "If a lost package has no carrier scan for more than 7 days, and the order is under $100, automatically refund the buyer."
   );
-  const [compiledJson, setCompiledJson] = useState(`{
+  const compiledJson = `{
   "rule_id": "RULE-AUTO-LOST-07D",
   "condition": {
     "and": [
@@ -17,13 +17,10 @@ export default function PolicyBuilderPage() {
   },
   "action": "AUTO_EXECUTE_REFUND",
   "fallback": "REQUIRE_APPROVAL"
-}`);
-
-  const [backtestRan, setBacktestRan] = useState(false);
+}`;
 
   const handleCompile = () => {
-    // Simulate compilation
-    setBacktestRan(true);
+    // Placeholder simulation (genuine compiler implemented in Phase 11)
   };
 
   return (
