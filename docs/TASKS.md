@@ -59,7 +59,7 @@ Rule: do tasks strictly in this order, one at a time. At each GATE, stop and wai
 
 - [~] **P1.1** [AGENT] Colour palette, typography scale, spacing, buttons, inputs, cards, badges (status colours), tables, modals, toasts, empty states, skeleton loaders. *(UI built with mock data, not yet verified by me)*
 - [~] **P1.2** [AGENT] Four layout shells: **public**, **auth**, **merchant app** (sidebar + top bar), **customer portal** (minimal, mobile-first). *(UI built with mock data, not yet verified by me)*
-- [~] **P1.3** [AGENT] Responsive behaviour and basic accessibility (labels, focus states, contrast, keyboard navigation). *(UI built with mock data, not yet verified by me)*
+- [x] **P1.3** [AGENT] Responsive behaviour and basic accessibility (labels, focus states, contrast, keyboard navigation).
 
 ---
 ## Step 3: Phase 2 — Authentication and accounts
