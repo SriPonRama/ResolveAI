@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { useParams } from "next/navigation";
 import { MOCK_CASES } from "@/lib/mock-data";
 
@@ -15,9 +16,6 @@ export default function CaseDetailPage() {
   );
   const [refundAmount, setRefundAmount] = useState<number>(caseData.amount);
   const [rejectReason, setRejectReason] = useState("");
-  const [draftMessage, setDraftMessage] = useState(
-    `Hello ${caseData.customerName},\n\nWe have reviewed your inquiry regarding order ${caseData.orderNumber}. Based on our store policy, we have processed a resolution. Thank you for your patience.`
-  );
 
   const handleApprove = () => {
     setActionExecuted(`Approved! Executed refund of $${refundAmount.toFixed(2)} USD via Mock PayPal.`);
@@ -115,9 +113,12 @@ export default function CaseDetailPage() {
                   maxHeight: "180px",
                   background: "#000"
                 }}>
-                  <img
+                  <Image
                     src={caseData.evidencePack.photoUrls[0]}
                     alt="Customer Damage Photo"
+                    width={400}
+                    height={180}
+                    unoptimized
                     style={{ width: "100%", height: "180px", objectFit: "cover" }}
                   />
                 </div>

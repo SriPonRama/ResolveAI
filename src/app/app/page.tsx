@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { MOCK_CASES, MOCK_DISPUTES, MOCK_AUDIT_LOGS } from "@/lib/mock-data";
+import { MOCK_CASES, MOCK_AUDIT_LOGS } from "@/lib/mock-data";
 
 export default function MerchantDashboard() {
   const pendingApprovals = MOCK_CASES.filter((c) => c.state === "PENDING_APPROVAL");

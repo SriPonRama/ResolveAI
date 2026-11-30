@@ -2,10 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 
 export default function CustomerReportPage() {
-  const router = useRouter();
   const [orderNumber, setOrderNumber] = useState("ORD-89421");
   const [email, setEmail] = useState("sarah.jenkins@example.com");
   const [problemType, setProblemType] = useState("item_not_received");

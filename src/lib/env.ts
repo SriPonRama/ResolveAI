@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const envSchema = z.object({
   NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
-  PAYPAL_MODE: z.enum(["mock", "sandbox", "live"]).default("mock"),
+  PAYPAL_MODE: z.enum(["mock", "sandbox"]).default("mock"),
   PAYPAL_ENV: z.enum(["sandbox", "live"]).default("sandbox"),
   PAYPAL_CLIENT_ID: z.string().optional().default(""),
   PAYPAL_CLIENT_SECRET: z.string().optional().default(""),
